@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registrar Denúncia - ApoioJá</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="brand">💙 ApoioJá</h1>
+    <button onclick="panicButton()" class="btn-secondary">🕵️</button>
+  </header>
+
+  <main class="form-container">
+    <h2>Registrar Denúncia</h2>
+    <p>Seu relato é totalmente anônimo e protegido.</p>
+
+    <form id="formDenuncia" class="form" autocomplete="off" novalidate>
+      <label>Categoria</label>
+      <input type="text" id="categoria" placeholder="Ex: violência doméstica" required>
+
+      <label>Local</label>
+      <input type="text" id="local" placeholder="Ex: residência, trabalho, rua..." required>
+
+      <label>Descrição</label>
+      <textarea id="descricao" placeholder="Descreva o ocorrido..." required></textarea>
+
+      <div class="buttons">
+        <button type="submit" class="btn-primary">📨 Enviar</button>
+        <button type="button" class="btn-secondary" onclick="clearFields()">🧹 Limpar</button>
+      </div>
+      <p id="mensagem" class="mensagem"></p>
+    </form>
+  </main>
+
+  <script>
+    function clearFields(){
+      document.getElementById('formDenuncia').reset();
+    }
+    function panicButton(){
+      try { localStorage.clear(); sessionStorage.clear(); } catch(e) {}
+      window.location.href = 'https://www.google.com';
+    }
+    document.getElementById('formDenuncia').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        category: document.getElementById('categoria').value.trim(),
+        location: document.getElementById('local').value.trim(),
+        description: document.getElementById('descricao').value.trim()
+      };
+      const msg = document.getElementById('mensagem');
+      if (!data.category || !data.location || !data.description) {
+        msg.textContent = 'Por favor, preencha todos os campos.';
+        msg.style.color = '#E74C3C';
+        return;
+      }
+      try {
+        const resp = await fetch('/api/reports', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (resp.ok) {
+          msg.textContent = '✅ Denúncia enviada com sucesso!';
+          msg.style.color = '#2E8B57';
+          document.getElementById('formDenuncia').reset();
+        } else {
+          msg.textContent = '❌ Erro ao enviar denúncia.';
+          msg.style.color = '#E74C3C';
+        }
+      } catch {
+        msg.textContent = '⚠️ Falha de conexão.';
+        msg.style.color = '#E67E22';
+      }
+    });
+  </script>
+</body>
+</html>

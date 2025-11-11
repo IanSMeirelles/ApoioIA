@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ApoioJá - Início</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="brand">💙 ApoioJá</h1>
+  </header>
+
+  <main class="home-container">
+    <section class="home-content">
+      <h2>Bem-vindo ao ApoioJá</h2>
+      <p>Um espaço seguro e anônimo para pedir ajuda e denunciar.</p>
+      <div class="buttons">
+        <a href="/denuncia" class="btn-primary">🚨 Fazer uma Denúncia</a>
+        <button onclick="panicButton()" class="btn-secondary">🕵️ Modo Silêncio</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function panicButton() {
+      try { localStorage.clear(); sessionStorage.clear(); } catch(e) {}
+      window.location.href = 'https://www.google.com';
+    }
+  </script>
+</body>
+</html>
